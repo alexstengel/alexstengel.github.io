@@ -16,7 +16,7 @@ document.addEventListener('keydown',e=>{
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Scroll reveal (content is visible by default if JS/observer is unavailable)
-const targets=document.querySelectorAll('.section h2, .prose, .journey, .stat, .win, .tl-item, .lab-card, .otc, .photo, .contact-card');
+const targets=document.querySelectorAll('.section h2, .prose, .journey, .stat, .win, .skill-group, .tl-item, .lab-card, .otc, .photo, .contact-card');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window && !reduce){
   targets.forEach(t=>t.classList.add('reveal'));
@@ -41,4 +41,29 @@ if('IntersectionObserver' in window && !reduce){
     });
   },{threshold:.6});
   counters.forEach(c=>co.observe(c));
+}
+
+// One-click email copy
+const copyBtn=document.querySelector('[data-copy-email]');
+const copyStatus=document.getElementById('copy-status');
+if(copyBtn){
+  let resetTimer;
+  copyBtn.addEventListener('click',async()=>{
+    const email=copyBtn.dataset.copyEmail;
+    const label=copyBtn.querySelector('.copy-label');
+    try{
+      await navigator.clipboard.writeText(email);
+      copyBtn.classList.add('copied');
+      if(label) label.textContent='Copied!';
+      if(copyStatus) copyStatus.textContent='Email address copied to clipboard.';
+      clearTimeout(resetTimer);
+      resetTimer=setTimeout(()=>{
+        copyBtn.classList.remove('copied');
+        if(label) label.textContent='Copy email';
+        if(copyStatus) copyStatus.textContent='';
+      },2200);
+    }catch{
+      window.location.href='mailto:'+email;
+    }
+  });
 }

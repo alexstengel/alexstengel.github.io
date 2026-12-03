@@ -1,22 +1,37 @@
 // Mobile nav
 const toggle=document.querySelector('.nav-toggle');
 const links=document.getElementById('nav-links');
+const scrim=document.querySelector('.nav-scrim');
 const setMenu=open=>{
   links.classList.toggle('open',open);
   toggle.setAttribute('aria-expanded',open);
   toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+  document.body.classList.toggle('menu-open',open);
+  if(scrim){
+    scrim.classList.toggle('is-on',open);
+    scrim.hidden=!open;
+  }
 };
 toggle.addEventListener('click',()=>setMenu(!links.classList.contains('open')));
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+if(scrim) scrim.addEventListener('click',()=>setMenu(false));
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);toggle.focus();}
+});
+
+// Move keyboard focus to main when the skip link is used
+const main=document.getElementById('main');
+document.querySelector('.skip')?.addEventListener('click',e=>{
+  if(!main) return;
+  // Allow the hash update, then focus without scrolling again
+  setTimeout(()=>main.focus({preventScroll:true}),0);
 });
 
 // Footer year
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Scroll reveal (content is visible by default if JS/observer is unavailable)
-const targets=document.querySelectorAll('.section h2, .prose, .journey, .stat, .win, .skill-group, .tl-item, .lab-card, .otc, .photo, .contact-card');
+const targets=document.querySelectorAll('.section h2, .prose, .journey, .stat, .win, .tl-item, .lab-card, .otc, .photo, .contact-card');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window && !reduce){
   targets.forEach(t=>t.classList.add('reveal'));

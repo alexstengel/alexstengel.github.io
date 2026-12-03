@@ -256,7 +256,7 @@ h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin-bottom:16px}
 .section-dark .section-lede{color:var(--gray)}
 .stat{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
 .stat::before{height:3px}
-.stat-num{color:var(--red);font-size:clamp(40px,4.4vw,56px)}
+.stat-num{color:var(--red);font-size:clamp(32px,3.2vw,42px);letter-spacing:-.04em;white-space:nowrap}
 .stat-label{color:var(--gray)}
 .win{box-shadow:var(--shadow);border:1px solid var(--line);border-bottom:4px solid var(--red)}
 

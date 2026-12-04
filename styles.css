@@ -97,13 +97,14 @@ em.red{font-style:italic;color:var(--red)}
 
 /* hero */
 .hero{padding-block:1.25rem var(--s4)}
-.hero-grid{display:grid;gap:1rem var(--gutter);grid-template-columns:1fr 5.75rem;grid-template-areas:"id frame" "h1 h1" "lede lede" "actions actions" "facts facts";align-items:start}
-.hero-id{grid-area:id;align-self:center}
-.hero-name{font:500 var(--step-3)/1.05 var(--display);letter-spacing:-.02em}
-.hero-role{font-size:var(--step--1);line-height:1.45;color:var(--muted);margin-top:.35rem}
-.hero-role span{white-space:nowrap}
-.hero-role span{display:block}
-.hero-role .sep{display:none;color:var(--rule-strong)}
+.hero-grid{display:grid;gap:.5rem var(--gutter);grid-template-columns:minmax(0,1fr) 5.75rem;grid-template-areas:"id frame" "role role" "h1 h1" "lede lede" "actions actions" "facts facts";align-items:start;row-gap:.5rem}
+.hero-id{display:contents}
+.hero-name{grid-area:id;align-self:end;font:500 1.0625rem/1.15 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.hero-role{grid-area:role;font-size:.8125rem;line-height:1.35;color:var(--muted);margin-top:0;max-width:none}
+.hero-role-a,.hero-role-b{white-space:nowrap}
+.hero-role-b{display:block}
+.hero-role-b .sep{display:none}
+.hero-role .sep{color:var(--rule-strong);font-weight:400}
 .hero h1{grid-area:h1;font:400 clamp(2.1rem,1.25rem + 3.9vw,3.9rem)/1.04 var(--display);letter-spacing:-.03em;max-width:15ch}
 .hero .lead{grid-area:lede;font-size:1.0625rem;line-height:1.5;max-width:34rem}
 .hero-actions .btn{padding:.75rem 1.05rem;font-size:.875rem}
@@ -230,11 +231,19 @@ em.red{font-style:italic;color:var(--red)}
 @media (min-width:560px){
   :root{--gutter:2rem}
   .hero{padding-block:var(--s3) var(--s5)}
-  .hero-role span{display:inline}
-  .hero-role .sep{display:inline}
-  .hero-grid{grid-template-columns:1fr 8.5rem;row-gap:1.25rem}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 8.5rem;grid-template-areas:"id frame" "h1 h1" "lede lede" "actions actions" "facts facts";column-gap:var(--gutter);row-gap:1.25rem}
+  .hero-id{display:block;grid-area:id;align-self:start}
+  .hero-name{grid-area:auto;font:500 var(--step-3)/1.05 var(--display);letter-spacing:-.02em;color:var(--ink)}
+  .hero-role{grid-area:auto;font-size:var(--step--1);line-height:1.45;margin-top:.35rem;max-width:none}
+  .hero-role-a,.hero-role-b{white-space:nowrap}
+  .hero-role-b{display:block}
+  .hero-role-b .sep{display:none}
   .hero-actions .btn{padding:.8rem 1.25rem;font-size:.9375rem}
   .nums{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:680px){
+  .hero-role-b{display:inline}
+  .hero-role-b .sep{display:inline}
 }
 @media (min-width:860px){
   :root{--gutter:2.5rem}

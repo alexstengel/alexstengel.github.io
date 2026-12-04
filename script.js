@@ -1,69 +1,47 @@
-// Mobile nav
-const toggle=document.querySelector('.nav-toggle');
-const links=document.getElementById('nav-links');
-const setMenu=open=>{
-  links.classList.toggle('open',open);
-  toggle.setAttribute('aria-expanded',open);
-  toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
-};
-toggle.addEventListener('click',()=>setMenu(!links.classList.contains('open')));
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);toggle.focus();}
-});
-
-// Footer year
-document.getElementById('year').textContent=new Date().getFullYear();
-
-// Scroll reveal (content is visible by default if JS/observer is unavailable)
-const targets=document.querySelectorAll('.section h2, .prose, .journey, .stat, .win, .skill-group, .tl-item, .lab-card, .otc, .photo, .contact-card');
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if('IntersectionObserver' in window && !reduce){
-  targets.forEach(t=>t.classList.add('reveal'));
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
-  targets.forEach(t=>io.observe(t));
-
-  // Count-up for numeric stats
-  const counters=document.querySelectorAll('.stat-num[data-count]');
-  const co=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(!e.isIntersecting) return;
-      const el=e.target, end=+el.dataset.count, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
-      const t0=performance.now(), dur=1200;
-      const step=now=>{
-        const p=Math.min((now-t0)/dur,1), v=Math.round(end*(1-Math.pow(1-p,3)));
-        el.textContent=pre+v+suf;
-        if(p<1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step); co.unobserve(el);
+// Alex-Stengel.com · Field Notes
+(function(){
+  // Mobile menu
+  var toggle=document.querySelector('.nav-toggle'), nav=document.getElementById('nav');
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Close':'Menu';
+  }
+  if(toggle&&nav){
+    toggle.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+    nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);toggle.focus()}
     });
-  },{threshold:.6});
-  counters.forEach(c=>co.observe(c));
-}
+    document.addEventListener('click',function(e){
+      if(nav.classList.contains('open')&&!nav.contains(e.target)&&!toggle.contains(e.target))setMenu(false);
+    });
+  }
 
-// One-click email copy
-const copyBtn=document.querySelector('[data-copy-email]');
-const copyStatus=document.getElementById('copy-status');
-if(copyBtn){
-  let resetTimer;
-  copyBtn.addEventListener('click',async()=>{
-    const email=copyBtn.dataset.copyEmail;
-    const label=copyBtn.querySelector('.copy-label');
-    try{
-      await navigator.clipboard.writeText(email);
-      copyBtn.classList.add('copied');
-      if(label) label.textContent='Copied!';
-      if(copyStatus) copyStatus.textContent='Email address copied to clipboard.';
-      clearTimeout(resetTimer);
-      resetTimer=setTimeout(()=>{
-        copyBtn.classList.remove('copied');
-        if(label) label.textContent='Copy email';
-        if(copyStatus) copyStatus.textContent='';
-      },2200);
-    }catch{
-      window.location.href='mailto:'+email;
-    }
+  // Skip link: move focus into main without a second scroll
+  var main=document.getElementById('main'), skip=document.querySelector('.skip');
+  if(skip&&main)skip.addEventListener('click',function(){setTimeout(function(){main.focus({preventScroll:true})},0)});
+
+  // Footer year
+  var y=document.getElementById('year'); if(y)y.textContent=new Date().getFullYear();
+
+  // Copy email
+  var btn=document.querySelector('[data-copy]'), status=document.getElementById('copy-status'), timer;
+  if(btn)btn.addEventListener('click',function(){
+    var label=btn.querySelector('.copy-label'), email=btn.getAttribute('data-copy');
+    function done(text,msg){label.textContent=text;if(status)status.textContent=msg;clearTimeout(timer);
+      timer=setTimeout(function(){label.textContent='Copy email';if(status)status.textContent=''},2200)}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(email).then(function(){done('Copied','Email address copied to clipboard.')},function(){done(email,'Copy failed. The email address is '+email+'.')});
+    }else{done(email,'The email address is '+email+'.')}
   });
-}
+
+  // Reveal on scroll (content stays visible without JS, observer, or with reduced motion)
+  var items=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+  items.forEach(function(el){io.observe(el)});
+})();

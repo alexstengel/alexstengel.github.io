@@ -217,6 +217,7 @@ em.red{font-style:italic;color:var(--red)}
 .contact-links a:hover .v,.contact-links button:hover .v{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
 .footer{border-top:1px solid var(--rule-strong);padding-block:var(--s3) var(--s4);font-size:.8125rem;color:var(--muted)}
 .footer .wrap{display:grid;gap:.5rem}
+.footer .link{white-space:nowrap}
 
 /* verified credential badge */
 .badge{display:inline-block;justify-self:start;margin-top:.5rem;background:#fff;border:1px solid var(--rule);border-radius:var(--radius);padding:.5rem .75rem;line-height:0}
